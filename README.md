@@ -389,7 +389,7 @@ git commit -m "Niveau 3 : Stack Docker Compose (WordPress, MySQL, phpMyAdmin)"
 git push
 ```
 
-![Commit et push du Niveau 3]( /46-git-commit-push-niveau3.png)
+![Commit et push du Niveau 3]( /46-git-commit-push-niv3.png)
 ![Dépôt GitHub final en public]( /47-github-depot-final-public.png)
 
 ---
