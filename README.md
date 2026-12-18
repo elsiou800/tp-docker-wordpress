@@ -205,7 +205,7 @@ Suppression des conteneurs du Niveau 1 :
 docker stop web db && docker rm web db
 ```
 
-![Suppression des conteneurs du Niveau 1]( /26-supp-conteneurs-niveau1.png)
+![Suppression des conteneurs du Niveau 1]( /26-supp-conteneurs-niv1.png)
 
 Lancement de `db` puis `web` :
 
