@@ -107,12 +107,12 @@ docker run -d \
 
 Accessible sur `http://localhost:3000` :
 
-![Choix de la langue à l'installation de WordPress](/09-installation-wordpress-langue.png)
-![Confirmation d'installation réussie de WordPress](/11-wordpress-installation-reussie.png)
+![Choix de la langue à l'installation de WordPress](/09-install-wordpress-langue.png)
+![Confirmation d'installation réussie de WordPress](/11-wordpress-instll-reussie.png)
 
 Création et publication d'un article témoin (*« Test persistance Docker »*) :
 
-![Rédaction de l'article dans l'éditeur WordPress](/12-wordpress-creation-article-editeur.png)
+![Rédaction de l'article dans l'éditeur WordPress](/12-creation-article-wordpress.png)
 ![Article publié sur la page d'accueil](/13-wordpress-article-publie.png)
 
 ### 6. Preuve de persistance des volumes
@@ -205,7 +205,7 @@ Suppression des conteneurs du Niveau 1 :
 docker stop web db && docker rm web db
 ```
 
-![Suppression des conteneurs du Niveau 1]( /26-suppression-conteneurs-niveau1.png)
+![Suppression des conteneurs du Niveau 1]( /26-supp-conteneurs-niveau1.png)
 
 Lancement de `db` puis `web` :
 
@@ -270,7 +270,7 @@ docker stop web db && docker rm web db
 docker ps -a
 ```
 
-![Suppression des conteneurs du Niveau 2]( /35-suppression-conteneurs-niveau2-et-ps-a.png)
+![Suppression des conteneurs du Niveau 2]( /35-suppr-conteneurs-niveau2-et-ps-a.png)
 
 ### 2. Création et validation du `docker-compose.yml`
 
@@ -364,7 +364,7 @@ timeout 2 bash -c '</dev/tcp/localhost/3306' 2>&1 || echo "Port 3306 inaccessibl
 * **WordPress :** `http://localhost:3000`
 * **phpMyAdmin :** `http://localhost:8081` (utilisateur `wp`, serveur interne `db:3306`)
 
-![Installation WordPress sous Docker Compose]( /42-compose-wordpress-installation.png)
+![Installation WordPress sous Docker Compose]( /42-compose-wordpress-install.png)
 ![Accueil phpMyAdmin connecté à la base wordpress]( /43-phpmyadmin-accueil-bdd-wordpress.png)
 ![Tables WordPress visibles dans phpMyAdmin]( /44-phpmyadmin-tables-wordpress.png)
 
