@@ -29,7 +29,7 @@ tp-docker-wordpress/
 ├── Dockerfile            # Image WordPress personnalisée avec HEALTHCHECK
 ├── docker-compose.yml    # Orchestration des services db, web et phpmyadmin
 ├── README.md             # Documentation complète du TP
-└── screenshots/          # Captures d'écran de chaque étape et erreur
+└── /          # Captures d'écran de chaque étape et erreur
 ```
 
 > **Sécurité :** le fichier `.env` contenant les mots de passe n'est **pas** versionné sur GitHub grâce au `.gitignore`.
@@ -46,7 +46,7 @@ Objectif : déployer WordPress et MySQL manuellement avec `docker run`, les reli
 sudo service docker start && docker ps
 ```
 
-![Démarrage du service Docker et vérification avec docker ps](screenshots/01-demarrage-docker-ps.png)
+![Démarrage du service Docker et vérification avec docker ps](/01-demarrage-docker-ps.png)
 
 ### 2. Création du réseau et du volume MySQL
 
@@ -55,8 +55,8 @@ docker network create wp-network
 docker volume create dbdata
 ```
 
-![Création du réseau wp-network](screenshots/02-creation-reseau-wp-network.png)
-![Création du volume dbdata](screenshots/03-creation-volume-dbdata.png)
+![Création du réseau wp-network](/02-creation-reseau-wp-network.png)
+![Création du volume dbdata](/03-creation-volume-dbdata.png)
 
 ### 3. Lancement du conteneur MySQL (`db`)
 
@@ -72,7 +72,7 @@ docker run -d \
   mysql:8.4
 ```
 
-![Lancement du conteneur MySQL](screenshots/04-lancement-conteneur-mysql.png)
+![Lancement du conteneur MySQL](/04-lancement-conteneur-mysql.png)
 
 Vérification que `db` est actif :
 
@@ -80,7 +80,7 @@ Vérification que `db` est actif :
 docker ps
 ```
 
-![Vérification docker ps pour MySQL](screenshots/05-verification-docker-ps-mysql.png)
+![Vérification docker ps pour MySQL](/05-verification-docker-ps-mysql.png)
 
 ### 4. Création du volume WordPress et lancement de `web`
 
@@ -99,21 +99,21 @@ docker run -d \
   wordpress
 ```
 
-![Création du volume wpdata](screenshots/06-creation-volume-wpdata.png)
-![Lancement du conteneur WordPress](screenshots/07-lancement-conteneur-wordpress.png)
-![Vérification docker ps avec web et db](screenshots/08-verification-docker-ps-web-db.png)
+![Création du volume wpdata](/06-creation-volume-wpdata.png)
+![Lancement du conteneur WordPress](/07-lancement-conteneur-wordpress.png)
+![Vérification docker ps avec web et db](/08-verification-docker-ps-web-db.png)
 
 ### 5. Installation de WordPress et publication d'un article
 
 Accessible sur `http://localhost:3000` :
 
-![Choix de la langue à l'installation de WordPress](screenshots/09-installation-wordpress-langue.png)
-![Confirmation d'installation réussie de WordPress](screenshots/11-wordpress-installation-reussie.png)
+![Choix de la langue à l'installation de WordPress](/09-installation-wordpress-langue.png)
+![Confirmation d'installation réussie de WordPress](/11-wordpress-installation-reussie.png)
 
 Création et publication d'un article témoin (*« Test persistance Docker »*) :
 
-![Rédaction de l'article dans l'éditeur WordPress](screenshots/12-wordpress-creation-article-editeur.png)
-![Article publié sur la page d'accueil](screenshots/13-wordpress-article-publie.png)
+![Rédaction de l'article dans l'éditeur WordPress](/12-wordpress-creation-article-editeur.png)
+![Article publié sur la page d'accueil](/13-wordpress-article-publie.png)
 
 ### 6. Preuve de persistance des volumes
 
@@ -126,21 +126,21 @@ docker ps -a
 docker volume ls
 ```
 
-![Arrêt et suppression de web et db](screenshots/14-arret-suppression-web-db.png)
-![Vérification docker ps -a et docker volume ls](screenshots/15-verif-ps-a-et-volumes.png)
+![Arrêt et suppression de web et db](/14-arret-suppression-web-db.png)
+![Vérification docker ps -a et docker volume ls](/15-verif-ps-a-et-volumes.png)
 
 Le site devient immédiatement inaccessible :
 
-![Site inaccessible après suppression des conteneurs](screenshots/16-test-site-inaccessible-apres-suppression.png)
+![Site inaccessible après suppression des conteneurs](/16-test-site-inaccessible-apres-suppression.png)
 
 Recréation des conteneurs `db` et `web` branchés sur les **mêmes volumes** :
 
-![Recréation des conteneurs db et web](screenshots/17-recreation-conteneurs-db-web.png)
-![Nouveaux conteneurs actifs dans docker ps](screenshots/18-verif-nouveaux-conteneurs-docker-ps.png)
+![Recréation des conteneurs db et web](/17-recreation-conteneurs-db-web.png)
+![Nouveaux conteneurs actifs dans docker ps](/18-verif-nouveaux-conteneurs-docker-ps.png)
 
 En rafraîchissant `http://localhost:3000/?p=5`, l'article est toujours bien présent malgré le changement de `CONTAINER ID` :
 
-![Preuve de persistance : article retrouvé](screenshots/19-preuve-persistance-article-retrouve.png)
+![Preuve de persistance : article retrouvé](/19-preuve-persistance-article-retrouve.png)
 
 ---
 
@@ -154,12 +154,12 @@ Objectif : versionner le projet sur GitHub, externaliser les variables sensibles
 mkdir -p ~/projets && cd ~/projets
 git clone https://github.com/elsiou800/tp-docker-wordpress.git
 cd tp-docker-wordpress
-mkdir screenshots
+mkdir 
 ls -la
 ```
 
-![Clonage du dépôt GitHub](screenshots/20-git-clone-depot.png)
-![Création du dossier screenshots](screenshots/21-creation-dossier-screenshots.png)
+![Clonage du dépôt GitHub](/20-git-clone-depot.png)
+![Création du dossier ](/21-creation-dossier-.png)
 
 ### 2. Création du `.env` et du `.gitignore`
 
@@ -178,8 +178,8 @@ EOF
 echo ".env" >> .gitignore
 ```
 
-![Création du fichier .env](screenshots/22-creation-fichier-env.png)
-![Création du fichier .gitignore](screenshots/23-creation-gitignore.png)
+![Création du fichier .env](/22-creation-fichier-env.png)
+![Création du fichier .gitignore](/23-creation-gitignore.png)
 
 ### 3. Création du `Dockerfile` avec `HEALTHCHECK` et build
 
@@ -194,8 +194,8 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
 docker build -t mon-wordpress:1.0 .
 ```
 
-![Création du Dockerfile avec HEALTHCHECK](screenshots/24-creation-dockerfile-healthcheck.png)
-![Construction de l'image mon-wordpress:1.0](screenshots/25-build-image-mon-wordpress.png)
+![Création du Dockerfile avec HEALTHCHECK](/24-creation-dockerfile-healthcheck.png)
+![Construction de l'image mon-wordpress:1.0](/25-build-image-mon-wordpress.png)
 
 ### 4. Relance des conteneurs avec `.env`, `restart policy` et limite mémoire
 
@@ -205,7 +205,7 @@ Suppression des conteneurs du Niveau 1 :
 docker stop web db && docker rm web db
 ```
 
-![Suppression des conteneurs du Niveau 1](screenshots/26-suppression-conteneurs-niveau1.png)
+![Suppression des conteneurs du Niveau 1]( /26-suppression-conteneurs-niveau1.png)
 
 Lancement de `db` puis `web` :
 
@@ -229,8 +229,8 @@ docker run -d \
   mon-wordpress:1.0
 ```
 
-![Lancement de MySQL avec .env et restart policy](screenshots/27-lancement-mysql-env-restart.png)
-![Lancement de web, correction réseau et statut healthy](screenshots/28-lancement-web-err-reseau-et-healthy.png)
+![Lancement de MySQL avec .env et restart policy]( /27-lancement-mysql-env-restart.png)
+![Lancement de web, correction réseau et statut healthy]( /28-lancement-web-err-reseau-et-healthy.png)
 
 ### 5. Vérification de la limite mémoire et inspection du réseau
 
@@ -242,8 +242,8 @@ docker network inspect wp-network
 * `web` est bien plafonné à **`512MiB`**.
 * `wp-network` utilise le sous-réseau `172.18.0.0/16` (passerelle `172.18.0.1`), avec `db` en `172.18.0.2/16` et `web` en `172.18.0.3/16`.
 
-![Vérification de la limite mémoire avec docker stats](screenshots/29-verif-limite-memoire-docker-stats.png)
-![Inspection du réseau wp-network](screenshots/30-inspect-reseau-wp-network.png)
+![Vérification de la limite mémoire avec docker stats]( /29-verif-limite-memoire-docker-stats.png)
+![Inspection du réseau wp-network]( /30-inspect-reseau-wp-network.png)
 
 ### 6. Sauvegarde sur GitHub
 
@@ -253,9 +253,9 @@ git commit -m "Niveau 2 : Dockerfile avec healthcheck et .gitignore"
 git push
 ```
 
-![git status confirmant que .env est ignoré](screenshots/31-git-status-env-ignore.png)
-![Commit du Niveau 2](screenshots/33-git-commit-niveau2.png)
-![Push réussi vers GitHub](screenshots/34-git-push-niveau2.png)
+![git status confirmant que .env est ignoré]( /31-git-status-env-ignore.png)
+![Commit du Niveau 2]( /33-git-commit-niveau2.png)
+![Push réussi vers GitHub]( /34-git-push-niveau2.png)
 
 ---
 
@@ -270,7 +270,7 @@ docker stop web db && docker rm web db
 docker ps -a
 ```
 
-![Suppression des conteneurs du Niveau 2](screenshots/35-suppression-conteneurs-niveau2-et-ps-a.png)
+![Suppression des conteneurs du Niveau 2]( /35-suppression-conteneurs-niveau2-et-ps-a.png)
 
 ### 2. Création et validation du `docker-compose.yml`
 
@@ -330,8 +330,8 @@ networks:
     driver: bridge
 ```
 
-![Création du docker-compose.yml partie 1](screenshots/36-creation-docker-compose-partie1.png)
-![Création du docker-compose.yml partie 2](screenshots/37-creation-docker-compose-partie2.png)
+![Création du docker-compose.yml partie 1]( /36-creation-docker-compose-partie1.png)
+![Création du docker-compose.yml partie 2]( /37-creation-docker-compose-partie2.png)
 
 Validation de la syntaxe YAML sans exposer les secrets :
 
@@ -339,7 +339,7 @@ Validation de la syntaxe YAML sans exposer les secrets :
 docker compose config --quiet && echo "Configuration valide !"
 ```
 
-![Validation de la syntaxe Docker Compose](screenshots/38-validation-syntaxe-docker-compose.png)
+![Validation de la syntaxe Docker Compose]( /38-validation-syntaxe-docker-compose.png)
 
 ### 3. Lancement de la stack et vérifications
 
@@ -348,8 +348,8 @@ docker compose up -d --build
 docker compose ps
 ```
 
-![Lancement de la stack avec docker compose up -d --build](screenshots/39-docker-compose-up-build.png)
-![État des 3 services avec docker compose ps](screenshots/40-docker-compose-ps-healthy.png)
+![Lancement de la stack avec docker compose up -d --build]( /39-docker-compose-up-build.png)
+![État des 3 services avec docker compose ps]( /40-docker-compose-ps-healthy.png)
 
 Preuve que le port **MySQL 3306** n'est pas exposé sur l'hôte :
 
@@ -357,16 +357,16 @@ Preuve que le port **MySQL 3306** n'est pas exposé sur l'hôte :
 timeout 2 bash -c '</dev/tcp/localhost/3306' 2>&1 || echo "Port 3306 inaccessible depuis l'hôte"
 ```
 
-![Test d'isolation du port 3306](screenshots/41-test-port-mysql-3306-inaccessible.png)
+![Test d'isolation du port 3306]( /41-test-port-mysql-3306-inaccessible.png)
 
 ### 4. Accès à WordPress (`:3000`) et phpMyAdmin (`:8081`)
 
 * **WordPress :** `http://localhost:3000`
 * **phpMyAdmin :** `http://localhost:8081` (utilisateur `wp`, serveur interne `db:3306`)
 
-![Installation WordPress sous Docker Compose](screenshots/42-compose-wordpress-installation.png)
-![Accueil phpMyAdmin connecté à la base wordpress](screenshots/43-phpmyadmin-accueil-bdd-wordpress.png)
-![Tables WordPress visibles dans phpMyAdmin](screenshots/44-phpmyadmin-tables-wordpress.png)
+![Installation WordPress sous Docker Compose]( /42-compose-wordpress-installation.png)
+![Accueil phpMyAdmin connecté à la base wordpress]( /43-phpmyadmin-accueil-bdd-wordpress.png)
+![Tables WordPress visibles dans phpMyAdmin]( /44-phpmyadmin-tables-wordpress.png)
 
 ### 5. Arrêt propre et sauvegarde GitHub finale
 
@@ -378,7 +378,7 @@ docker volume ls
 
 `docker compose down` supprime les conteneurs et le réseau du projet, mais conserve les volumes (`tp-docker-wordpress_dbdata` et `tp-docker-wordpress_wpdata`).
 
-![docker compose down et conservation des volumes](screenshots/45-docker-compose-down-et-volumes.png)
+![docker compose down et conservation des volumes]( /45-docker-compose-down-et-volumes.png)
 
 Commit et push du Niveau 3 sur GitHub :
 
@@ -389,8 +389,8 @@ git commit -m "Niveau 3 : Stack Docker Compose (WordPress, MySQL, phpMyAdmin)"
 git push
 ```
 
-![Commit et push du Niveau 3](screenshots/46-git-commit-push-niveau3.png)
-![Dépôt GitHub final en public](screenshots/47-github-depot-final-public.png)
+![Commit et push du Niveau 3]( /46-git-commit-push-niveau3.png)
+![Dépôt GitHub final en public]( /47-github-depot-final-public.png)
 
 ---
 
@@ -400,13 +400,13 @@ git push
 * **Cause :** Lors du lancement du conteneur MySQL, le nom de l'image `mysql:8.4` a été omis la première fois, puis un antislash `\` parasite est resté juste avant `mysql:8.4` sur une commande passée en une seule ligne.
 * **Solution :** Retirer l'antislash et placer `mysql:8.4` en dernier argument de la commande `docker run`.
 
-![Erreur docker invalid reference format](screenshots/err-01-mysql-invalid-reference-format.png)
+![Erreur docker invalid reference format]( /err-01-mysql-invalid-reference-format.png)
 
 ### 2. `network wp-netork not found` & conflit de nom `/web` (Niveau 2)
 * **Cause :** Faute de frappe dans le nom du réseau (`wp-netork` au lieu de `wp-network`). Docker avait déjà créé le conteneur `web` avant d'échouer au raccordement réseau, ce qui provoquait ensuite une erreur de conflit de nom.
 * **Solution :** Supprimer le conteneur bloqué avec `docker rm web`, puis relancer la commande avec l'orthographe exacte `wp-network`.
 
-*(Voir la capture `screenshots/28-lancement-web-err-reseau-et-healthy.png` ci-dessus.)*
+*(Voir la capture ` /28-lancement-web-err-reseau-et-healthy.png` ci-dessus.)*
 
 ### 3. `Author identity unknown` lors de `git commit`
 * **Cause :** Git n'avait pas encore de nom ni d'adresse e-mail configurés dans cet environnement Ubuntu/WSL neuf.
@@ -416,7 +416,7 @@ git push
   git config --global user.email "votre-email@exemple.com"
   ```
 
-![Erreur Git Author identity unknown](screenshots/err-02-git-author-identity-unknown.png)
+![Erreur Git Author identity unknown]( /err-02-git-author-identity-unknown.png)
 
 ### 4. Authentification `git push` refusée en HTTPS
 * **Cause :** GitHub n'accepte plus le mot de passe classique du compte pour les opérations Git en HTTPS ; un premier collage contenait aussi un retour à la ligne Windows (`\r`).
